@@ -1,0 +1,336 @@
+/* Admin Styles for Asset Manager */
+
+/* Asset List Styles */
+.asset-list {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+}
+
+.asset-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    cursor: move;
+    transition: background-color 0.2s ease;
+}
+
+.asset-item:last-child {
+    border-bottom: none;
+}
+
+.asset-item:hover {
+    background-color: #f8f9fa;
+}
+
+.asset-item.ui-sortable-helper {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.asset-placeholder {
+    height: 80px;
+    background: #f0f0f1;
+    border: 2px dashed #c3c4c7;
+    border-radius: 4px;
+    margin: 2px 0;
+}
+
+.asset-handle {
+    width: 20px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8c8f94;
+    cursor: move;
+    margin-right: 15px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.asset-handle:hover {
+    color: #3c434a;
+}
+
+.asset-thumbnail {
+    width: 60px;
+    height: 60px;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f9f9f9;
+}
+
+.asset-thumbnail img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.asset-thumbnail .no-image {
+    font-size: 11px;
+    color: #8c8f94;
+    text-align: center;
+}
+
+.asset-info {
+    flex: 1;
+    margin-right: 15px;
+}
+
+.asset-info strong {
+    font-size: 14px;
+    line-height: 1.4;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.asset-info small {
+    color: #646970;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.asset-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+}
+
+.asset-status.active {
+    background: #00a32a;
+    color: white;
+}
+
+.asset-status.inactive {
+    background: #dba617;
+    color: white;
+}
+
+.asset-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.asset-actions .button {
+    margin: 0;
+}
+
+/* Form Styling Improvements */
+.form-table th {
+    padding-left: 0;
+    width: 180px;
+}
+
+.form-table td {
+    padding-right: 0;
+}
+
+.form-table .description {
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+/* Media Preview Styling */
+#thumbnail_preview img,
+#low_res_preview img,
+#high_res_preview img,
+#print_ready_preview img {
+    max-width: 150px;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+/* Card Styling */
+.card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+/* Documentation Styling */
+.card ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.card ol {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.card li {
+    margin-bottom: 5px;
+}
+
+.card code {
+    background: #f1f1f1;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 13px;
+}
+
+/* Save Order Button */
+.save-order-section {
+    text-align: left;
+}
+
+#save-asset-order {
+    min-width: 120px;
+}
+
+.save-status {
+    margin-left: 10px;
+    font-size: 13px;
+}
+
+/* Two-Column Layout */
+.admin-columns-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.admin-column-left {
+    flex: 1;
+    min-width: 0; /* Prevents overflow issues */
+}
+
+.admin-column-right {
+    flex: 0 0 400px; /* Fixed width for right column */
+    min-width: 0;
+}
+
+.admin-column-left .card,
+.admin-column-right .card {
+    margin-bottom: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .admin-columns-container {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .admin-column-right {
+        flex: 1;
+        order: -1; /* Move right column to top on mobile */
+    }
+    
+    .asset-item {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+    
+    .asset-handle {
+        align-self: flex-end;
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+    
+    .asset-thumbnail {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .asset-info {
+        margin-right: 0;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+    
+    .asset-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .form-table th,
+    .form-table td {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+    }
+    
+    .form-table th {
+        font-weight: 600;
+        padding-bottom: 5px;
+    }
+}
+
+/* Loading States */
+.asset-item.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Success/Error Messages */
+.notice {
+    margin: 15px 0;
+    padding: 12px;
+    border-left: 4px solid;
+    background: #fff;
+    border-radius: 0 4px 4px 0;
+}
+
+.notice-success {
+    border-left-color: #00a32a;
+    background: #f0f6fc;
+}
+
+.notice-error {
+    border-left-color: #d63638;
+    background: #fcf0f1;
+}
+
+/* Button Improvements */
+.button-small {
+    height: 28px;
+    line-height: 26px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.button-link-delete {
+    color: #b32d2e;
+    border-color: #b32d2e;
+}
+
+.button-link-delete:hover {
+    background: #b32d2e;
+    color: #fff;
+}
+
+/* Spinning animation for loading state */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+} 
