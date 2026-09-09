@@ -5,7 +5,8 @@
 **A WordPress plugin for press kits and media pages — publish logos, cover art and graphics as a searchable gallery with low-res, high-res and print-ready downloads for each one.**
 
 [![License](https://img.shields.io/github/license/SurefireStudios/AssetManager?color=blue)](LICENSE)
-[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-0d9488)](asset-manager.php)
+[![PHP Lint](https://github.com/SurefireStudios/AssetManager/actions/workflows/php-lint.yml/badge.svg)](https://github.com/SurefireStudios/AssetManager/actions/workflows/php-lint.yml)
+[![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-0d9488)](asset-manager.php)
 [![WordPress 5.0+](https://img.shields.io/badge/WordPress-5.0%2B-21759b?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP 7.0+](https://img.shields.io/badge/PHP-7.0%2B-777bb4?logo=php&logoColor=white)](https://www.php.net)
 [![Stars](https://img.shields.io/github/stars/SurefireStudios/AssetManager?style=flat)](https://github.com/SurefireStudios/AssetManager/stargazers)
@@ -42,6 +43,7 @@ Everything lives in the WordPress media library, so there is no separate uploade
 - **Responsive tables** — the table collapses to a stacked, labelled layout on small screens
 - **Accessibility touches** — honours `prefers-reduced-motion` and `prefers-contrast: high`, plus lazy-loaded images and a print stylesheet
 - **Guarded admin actions** — every write checks `manage_options` and verifies a nonce
+- **Translation-ready** — all interface strings use the `asset-manager` text domain, with a `.pot` template included
 
 > [!IMPORTANT]
 > **The front-end gallery is styled for dark backgrounds.** It renders white text on transparent/dark surfaces and overrides theme styles aggressively to do it. On a light-coloured theme the text will be hard or impossible to read until you override the colours in `assets/public-style.css` or your own CSS.
@@ -74,7 +76,8 @@ Uploading the GitHub ZIP through **Plugins → Add New → Upload Plugin** also 
 just names the folder `AssetManager-main`, which is harmless.
 
 On activation the plugin creates the table `{prefix}_asset_manager_assets`. Deactivating leaves
-it in place, so your assets survive a deactivate/reactivate cycle.
+it in place, so your assets survive a deactivate/reactivate cycle — deleting the plugin removes
+the table and its option cleanly.
 
 ---
 
@@ -187,16 +190,22 @@ WordPress will empty that download column.
 
 ```
 AssetManager/
-├── asset-manager.php        # Plugin header, activation, shortcode, AJAX, table schema
+├── asset-manager.php          # Plugin header, activation, shortcode, AJAX, table schema
+├── uninstall.php              # Drops the table and option when the plugin is deleted
 ├── admin/
-│   └── admin-page.php       # Admin screen: add/edit form, settings, asset list
+│   └── admin-page.php         # Admin screen: add/edit form, settings, asset list
 ├── public/
-│   └── public-display.php   # Front-end gallery markup
+│   └── public-display.php     # Front-end gallery markup
 ├── assets/
-│   ├── admin-style.css      # Admin styles
-│   ├── admin-script.js      # Media pickers, sortable list, save-order
-│   ├── public-style.css     # Gallery styles (dark)
-│   └── public-script.js     # Gallery search
+│   ├── admin-style.css        # Admin styles
+│   ├── admin-script.js        # Media pickers, sortable list, save-order
+│   ├── public-style.css       # Gallery styles (dark)
+│   └── public-script.js       # Gallery search
+├── languages/
+│   └── asset-manager.pot      # Translation template
+├── .github/workflows/         # PHP lint CI
+├── CONTRIBUTING.md
+├── SECURITY.md
 ├── LICENSE
 └── README.md
 ```
@@ -218,24 +227,51 @@ For professional support or custom development, visit
 
 ---
 
+## 📝 Changelog
+
+### `1.0.1`
+
+**Fixes**
+
+- **Reordering now saves.** The `update_asset_order` AJAX handler was registered inside `admin/admin-page.php`, which only loads while the Asset Manager screen renders — never during an `admin-ajax.php` request. Dragging and clicking *Save Order* always failed. The handler now lives in `asset-manager.php`.
+- **Two galleries on one page no longer fatal.** `asset_manager_format_file_size()` was declared unguarded in a file included once per shortcode, so a second `[asset_gallery]` triggered a "cannot redeclare" fatal error.
+- **Empty galleries show their message.** The "No assets available" text was `return`ed from inside an output buffer, which discarded it and rendered nothing.
+
+**Improvements**
+
+- Interface strings are now translatable via the `asset-manager` text domain, with `languages/asset-manager.pot` included
+- Added `uninstall.php` so deleting the plugin removes its table and option (multisite aware)
+- Added `Requires at least`, `Requires PHP` and `License URI` plugin headers
+- Plugin header licence now matches the bundled `LICENSE` (GPLv3 or later)
+- AJAX handlers check that `nonce` is present before verifying it
+
+### `1.0.0`
+
+- Initial release
+
+---
+
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. Useful contributions:
+Issues and pull requests are welcome. The most useful contributions right now:
 
 - A light-theme or theme-adaptive stylesheet
 - Reducing the `!important` usage in the front-end CSS
-- Internationalisation — strings are currently hard-coded English despite the `asset-manager` text domain
-- An `uninstall.php` so the custom table and option can be removed cleanly
+- Translations — the template is at [`languages/asset-manager.pot`](languages/asset-manager.pot)
+- Keyboard support for the drag-and-drop reordering list
 
-Keep changes small and follow the existing WordPress conventions: escape on output
-(`esc_html`, `esc_attr`, `esc_url`), sanitize on input, and gate every write behind a
-capability check and a nonce.
+**[CONTRIBUTING.md](CONTRIBUTING.md)** covers local setup, the coding conventions, and how to
+run the same lint CI uses. Every push and pull request is syntax-checked on PHP 7.0, 7.4 and
+8.3 by the [PHP Lint workflow](.github/workflows/php-lint.yml).
+
+> [!CAUTION]
+> Found a security vulnerability? **Don't open a public issue** — follow [SECURITY.md](SECURITY.md) to report it privately.
 
 ---
 
 ## 📄 License
 
-Released under the **GNU General Public License** — see [LICENSE](LICENSE) for the full text.
+Released under the **GNU General Public License v3.0** — see [LICENSE](LICENSE) for the full text.
 
 ---
 

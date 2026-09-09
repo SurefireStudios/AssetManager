@@ -3,11 +3,15 @@
  * Plugin Name: Asset Manager
  * Plugin URI: https://github.com/SurefireStudios/AssetManager
  * Description: A simple asset management plugin for displaying logos, comic book covers, and graphics with multiple download formats. Perfect for press kits and media assets.
- * Version: 1.0.0
+ * Version: 1.0.1
+ * Requires at least: 5.0
+ * Requires PHP: 7.0
  * Author: SureFire Studios
  * Author URI: https://www.surefirestudios.io
- * License: GPL v2 or later
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: asset-manager
+ * Domain Path: /languages
  */
 
 // Prevent direct access
@@ -16,7 +20,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('ASSET_MANAGER_VERSION', '1.0.0');
+define('ASSET_MANAGER_VERSION', '1.0.1');
 define('ASSET_MANAGER_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('ASSET_MANAGER_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -36,6 +40,7 @@ class AssetManager {
         
         // AJAX handlers
         add_action('wp_ajax_get_attachment_preview', array($this, 'get_attachment_preview'));
+        add_action('wp_ajax_update_asset_order', array($this, 'update_asset_order'));
     }
     
     public function activate() {
@@ -48,7 +53,7 @@ class AssetManager {
     }
     
     public function init() {
-        // Plugin initialization
+        load_plugin_textdomain('asset-manager', false, dirname(plugin_basename(__FILE__)) . '/languages');
     }
     
     public function create_database_table() {
@@ -82,8 +87,8 @@ class AssetManager {
     
     public function add_admin_menu() {
         add_menu_page(
-            'Asset Manager',
-            'Asset Manager',
+            __('Asset Manager', 'asset-manager'),
+            __('Asset Manager', 'asset-manager'),
             'manage_options',
             'asset-manager',
             array($this, 'admin_page'),
@@ -130,20 +135,59 @@ class AssetManager {
         return ob_get_clean();
     }
     
+    /**
+     * Persist the drag-and-drop order set on the admin screen.
+     *
+     * Registered here rather than in admin/admin-page.php: that file is only loaded while
+     * the Asset Manager screen renders, so a handler declared there would never exist
+     * during an admin-ajax.php request.
+     */
+    public function update_asset_order() {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('Insufficient permissions', 'asset-manager'));
+        }
+
+        if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'asset_manager_nonce')) {
+            wp_die(esc_html__('Security check failed', 'asset-manager'));
+        }
+
+        $order = isset($_POST['order']) ? $_POST['order'] : null;
+        if (!is_array($order)) {
+            wp_die(esc_html__('Invalid order data', 'asset-manager'));
+        }
+
+        global $wpdb;
+        $table_name = $wpdb->prefix . 'asset_manager_assets';
+
+        foreach ($order as $index => $id) {
+            $id = intval($id);
+            $index = intval($index);
+            if ($id > 0) { // Only update valid IDs
+                $wpdb->update(
+                    $table_name,
+                    array('sort_order' => $index + 1),
+                    array('id' => $id)
+                );
+            }
+        }
+
+        wp_die('success');
+    }
+
     public function get_attachment_preview() {
         if (!current_user_can('manage_options')) {
-            wp_die('Insufficient permissions');
+            wp_die(esc_html__('Insufficient permissions', 'asset-manager'));
         }
         
-        if (!wp_verify_nonce($_POST['nonce'], 'asset_manager_nonce')) {
-            wp_die('Security check failed');
+        if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'asset_manager_nonce')) {
+            wp_die(esc_html__('Security check failed', 'asset-manager'));
         }
-        
-        $attachment_id = intval($_POST['attachment_id']);
+
+        $attachment_id = isset($_POST['attachment_id']) ? intval($_POST['attachment_id']) : 0;
         $attachment = get_post($attachment_id);
         
         if (!$attachment) {
-            wp_send_json_error('Attachment not found');
+            wp_send_json_error(esc_html__('Attachment not found', 'asset-manager'));
         }
         
         $attachment_meta = wp_get_attachment_metadata($attachment_id);
