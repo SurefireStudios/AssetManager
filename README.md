@@ -1,101 +1,249 @@
-# Asset Manager WordPress Plugin
+<div align="center">
 
-A simple and user-friendly WordPress plugin for managing and displaying assets like logos, comic book covers, and graphics with multiple download formats.
+# Asset Manager
 
-**Developed by [SureFire Studios](https://www.surefirestudios.io)**
+**A WordPress plugin for press kits and media pages — publish logos, cover art and graphics as a searchable gallery with low-res, high-res and print-ready downloads for each one.**
 
-## Features
+[![License](https://img.shields.io/github/license/SurefireStudios/AssetManager?color=blue)](LICENSE)
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-0d9488)](asset-manager.php)
+[![WordPress 5.0+](https://img.shields.io/badge/WordPress-5.0%2B-21759b?logo=wordpress&logoColor=white)](https://wordpress.org)
+[![PHP 7.0+](https://img.shields.io/badge/PHP-7.0%2B-777bb4?logo=php&logoColor=white)](https://www.php.net)
+[![Stars](https://img.shields.io/github/stars/SurefireStudios/AssetManager?style=flat)](https://github.com/SurefireStudios/AssetManager/stargazers)
 
-- **Simple Asset Management**: Easy-to-use admin interface
-- **Multiple Download Formats**: Support for web low-res, high-res, and print-ready files
-- **Dark Mode Optimized**: Clean design that works with both light and dark themes
-- **Mobile Responsive**: Fully responsive design for all devices
-- **Search Functionality**: Built-in search to help visitors find assets quickly
-- **Drag & Drop Ordering**: Easily reorder assets in the admin panel
-- **WordPress Integration**: Uses WordPress media library and follows WordPress standards
+Built by **[SureFire Studios](https://www.surefirestudios.io)**
 
-## Installation
+</div>
 
-1. Upload the `asset-manager` folder to your `/wp-content/plugins/` directory
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Go to 'Asset Manager' in your WordPress admin menu to start adding assets
+---
 
-## Usage
+## What it does
 
-### Adding Assets
+Hand journalists, partners or fans a single page where they can grab your brand assets in the
+format they actually need.
 
-1. Go to **Asset Manager** in your WordPress admin menu
-2. Fill in the asset title and optional description
-3. Upload files using the "Select File" buttons:
-   - **Preview Thumbnail**: Choose the image that will display in the gallery
-   - **Low-Res File**: Web-optimized version (JPG/PNG)
-   - **High-Res File**: Higher quality web version
-   - **Print Ready File**: Print-quality file (PDF/EPS/TIFF)
-4. Customize download button labels if needed
-5. Click "Add Asset" to save
+You add an asset once in the WordPress admin — a preview thumbnail plus up to three
+downloadable files — and drop `[asset_gallery]` on any page. Visitors get a searchable table
+showing the preview, each file's dimensions and size, and a direct download link per format.
 
-### Displaying Assets
+Everything lives in the WordPress media library, so there is no separate uploader to learn.
 
-Use the shortcode `[asset_gallery]` on any page or post to display your asset gallery.
+---
 
-#### Shortcode Options
+## ✨ Features
 
-- `[asset_gallery]` - Display all active assets
-- `[asset_gallery limit="10"]` - Display only 10 assets
-- `[asset_gallery search="false"]` - Hide the search box
+- **Three formats per asset** — web low-res, web high-res and print-ready, each optional, each with a customisable caption
+- **Searchable gallery** — instant client-side filtering by title and description, with a debounced input and a "no results" message
+- **File details shown up front** — pixel dimensions and human-readable file sizes are read from the media library automatically
+- **Media library native** — files are picked with the standard WordPress media modal; nothing is uploaded outside it
+- **Drag-and-drop ordering** — reorder assets with a handle, then save
+- **Show / hide assets** — flip an asset to inactive to pull it from the public gallery without deleting it
+- **Two layouts** — full-width or boxed (~1000px, centred), set globally or per shortcode
+- **Animated GIFs preserved** — GIF thumbnails bypass WordPress resizing so the animation survives
+- **Responsive tables** — the table collapses to a stacked, labelled layout on small screens
+- **Accessibility touches** — honours `prefers-reduced-motion` and `prefers-contrast: high`, plus lazy-loaded images and a print stylesheet
+- **Guarded admin actions** — every write checks `manage_options` and verifies a nonce
 
-### Managing Assets
+> [!IMPORTANT]
+> **The front-end gallery is styled for dark backgrounds.** It renders white text on transparent/dark surfaces and overrides theme styles aggressively to do it. On a light-coloured theme the text will be hard or impossible to read until you override the colours in `assets/public-style.css` or your own CSS.
 
-- **Edit**: Click the "Edit" button next to any asset
-- **Delete**: Click "Delete" to remove an asset (confirmation required)
-- **Reorder**: Drag and drop assets using the handle (⋮⋮) to change their order
-- **Toggle Visibility**: Uncheck "Active" to hide an asset from the public gallery
+---
 
-## Design
+## 📦 Requirements
 
-The plugin is designed to be:
-- **Theme-agnostic**: Works with any WordPress theme
-- **Dark mode optimized**: Automatically adapts to user's color scheme preference
-- **Accessible**: Follows accessibility best practices
-- **Performance-friendly**: Optimized for fast loading
+- WordPress **5.0** or higher
+- PHP **7.0** or higher
+- MySQL / MariaDB (the plugin creates one custom table)
+- A browser with JavaScript enabled — search, media pickers and reordering all rely on it
 
-## File Structure
+---
+
+## 🚀 Installation
+
+### From this repository
+
+1. Download the repository as a ZIP (**Code → Download ZIP**), or clone it:
+   ```bash
+   git clone https://github.com/SurefireStudios/AssetManager.git asset-manager
+   ```
+2. Place the folder in `wp-content/plugins/` so you end up with
+   `wp-content/plugins/asset-manager/asset-manager.php`.
+3. Activate **Asset Manager** under **Plugins** in the WordPress admin.
+4. A new **Asset Manager** item appears in the admin sidebar.
+
+Uploading the GitHub ZIP through **Plugins → Add New → Upload Plugin** also works — WordPress
+just names the folder `AssetManager-main`, which is harmless.
+
+On activation the plugin creates the table `{prefix}_asset_manager_assets`. Deactivating leaves
+it in place, so your assets survive a deactivate/reactivate cycle.
+
+---
+
+## 📖 Usage
+
+### 1. Add an asset
+
+Go to **Asset Manager** in the admin sidebar and fill in the form on the left:
+
+| Field | Notes |
+| --- | --- |
+| **Asset Title** | Required. Shown in the gallery, e.g. *"Zoom Suit Logo"* or *"Issue 1 Cover A"* |
+| **Description** | Optional. Good for artist credits — shown under each download |
+| **Preview Thumbnail** | The image shown in the gallery. Can differ from the downloadable files |
+| **Low-Res File** | Web-optimised version (JPG / PNG) |
+| **High-Res File** | Higher-quality web version |
+| **Print Ready File** | Print-quality file (PDF / EPS / TIFF) |
+| **Button Label** (per file) | Caption shown beside that download — defaults to *Web Low-Res*, *Web High-Res*, *Print Ready* |
+| **Active** | Untick to keep the asset out of the public gallery |
+
+Every file is optional. Columns with no file attached are simply left empty for that asset.
+
+### 2. Display the gallery
+
+Put the shortcode on any page or post:
 
 ```
-asset-manager/
-├── asset-manager.php          # Main plugin file
+[asset_gallery]
+```
+
+#### Shortcode attributes
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `limit` | any number | `-1` (all) | Maximum number of assets to show |
+| `search` | `true` / `false` | `true` | Show or hide the search box |
+| `layout` | `full-width` / `boxed` | *Gallery Settings* value | Override the global layout for this gallery |
+
+```
+[asset_gallery limit="10"]
+[asset_gallery search="false"]
+[asset_gallery layout="boxed"]
+[asset_gallery limit="6" layout="full-width" search="false"]
+```
+
+Only **active** assets appear, ordered by the sort order you set in the admin.
+
+### 3. Manage assets
+
+- **Edit** — click *Edit* beside an asset to load it into the form
+- **Delete** — click *Delete* (asks for confirmation)
+- **Reorder** — drag assets by the `⋮⋮` handle, then click **Save Order** to apply it. The order is not saved until you click the button
+- **Hide** — untick *Active* and update
+
+---
+
+## ⚙️ Configuration
+
+### Gallery Settings
+
+One global setting, under **Gallery Settings** on the admin page:
+
+| Layout | Behaviour |
+| --- | --- |
+| **Full Width** *(default)* | Gallery spans the full width of its container |
+| **Boxed** | Gallery is centred and capped at ~1000px |
+
+A `layout` attribute on the shortcode overrides this for that gallery only.
+
+### Styling
+
+All front-end styling lives in `assets/public-style.css`. It leans on `!important` to override
+theme rules, so target the same selectors (or load your CSS after the plugin's) when you want to
+change something — most usefully the colours, if your site isn't dark.
+
+---
+
+## 🧰 Tech stack
+
+| Layer | Used |
+| --- | --- |
+| Platform | WordPress plugin — plain PHP, no build step, no dependencies |
+| Backend | PHP with `$wpdb`, `dbDelta`, shortcode and AJAX APIs |
+| Frontend | jQuery (bundled with WordPress), vanilla CSS |
+| Admin UI | WordPress media modal (`wp_enqueue_media`) and jQuery UI Sortable |
+| Storage | One custom table plus a single option |
+
+### Under the hood
+
+**Table `{prefix}_asset_manager_assets`** — one row per asset:
+
+| Column | Purpose |
+| --- | --- |
+| `id` | Primary key |
+| `title`, `description` | Text shown in the gallery |
+| `thumbnail_id`, `low_res_id`, `high_res_id`, `print_ready_id` | WordPress attachment IDs |
+| `low_res_label`, `high_res_label`, `print_ready_label` | Per-file captions |
+| `is_active` | Visibility in the public gallery |
+| `sort_order` | Display order |
+| `created_at`, `updated_at` | Timestamps |
+
+**Option `asset_manager_layout_type`** — `full-width` or `boxed`.
+
+Because assets reference media library attachment IDs, deleting the underlying media in
+WordPress will empty that download column.
+
+---
+
+## 🗂 Project structure
+
+```
+AssetManager/
+├── asset-manager.php        # Plugin header, activation, shortcode, AJAX, table schema
 ├── admin/
-│   └── admin-page.php         # Admin interface
+│   └── admin-page.php       # Admin screen: add/edit form, settings, asset list
 ├── public/
-│   └── public-display.php     # Frontend gallery display
-└── assets/
-    ├── admin-style.css        # Admin styles
-    ├── admin-script.js        # Admin JavaScript
-    ├── public-style.css       # Frontend styles
-    └── public-script.js       # Frontend JavaScript
+│   └── public-display.php   # Front-end gallery markup
+├── assets/
+│   ├── admin-style.css      # Admin styles
+│   ├── admin-script.js      # Media pickers, sortable list, save-order
+│   ├── public-style.css     # Gallery styles (dark)
+│   └── public-script.js     # Gallery search
+├── LICENSE
+└── README.md
 ```
 
-## Support
+---
 
-This plugin is designed to be simple and self-contained. For customization or issues:
+## 🩺 Troubleshooting
 
-1. Check that all files are uploaded correctly
-2. Ensure your theme supports WordPress standards
-3. Verify that you have proper admin permissions
-4. Test with a default WordPress theme to isolate theme conflicts
+| Symptom | Try this |
+| --- | --- |
+| Gallery renders nothing | Confirm at least one asset exists and is marked **Active** |
+| Gallery text is invisible | Your theme has a light background — see the styling note above |
+| No **Asset Manager** menu | The menu requires the `manage_options` capability (administrator) |
+| Media picker won't open | Check the browser console for a JavaScript error from another plugin |
+| Layout looks broken | Test with a default theme such as Twenty Twenty-Four to rule out a theme conflict |
 
-For professional support and custom development, visit [SureFire Studios](https://www.surefirestudios.io).
+For professional support or custom development, visit
+[SureFire Studios](https://www.surefirestudios.io).
 
-## Requirements
+---
 
-- WordPress 5.0 or higher
-- PHP 7.0 or higher
-- Modern web browser with JavaScript enabled
+## 🤝 Contributing
 
-## Credits
+Issues and pull requests are welcome. Useful contributions:
 
-**Asset Manager** is developed by [SureFire Studios](https://www.surefirestudios.io) - Professional WordPress development and digital solutions.
+- A light-theme or theme-adaptive stylesheet
+- Reducing the `!important` usage in the front-end CSS
+- Internationalisation — strings are currently hard-coded English despite the `asset-manager` text domain
+- An `uninstall.php` so the custom table and option can be removed cleanly
 
-## License
+Keep changes small and follow the existing WordPress conventions: escape on output
+(`esc_html`, `esc_attr`, `esc_url`), sanitize on input, and gate every write behind a
+capability check and a nonce.
 
-GPL v2 or later 
+---
+
+## 📄 License
+
+Released under the **GNU General Public License** — see [LICENSE](LICENSE) for the full text.
+
+---
+
+## 🔗 Links
+
+- 🌐 **SureFire Studios** — <https://www.surefirestudios.io>
+- 🐛 **Issues** — <https://github.com/SurefireStudios/AssetManager/issues>
+
+<div align="center">
+<sub>Built by <a href="https://www.surefirestudios.io">SureFire Studios</a> — professional WordPress development and digital solutions.</sub>
+</div>
