@@ -24,6 +24,7 @@ function asset_manager_uninstall_site() {
     $wpdb->query("DROP TABLE IF EXISTS `{$table_name}`");
 
     delete_option('asset_manager_layout_type');
+    delete_option('asset_manager_color_scheme');
 }
 
 if (is_multisite()) {

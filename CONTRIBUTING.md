@@ -7,13 +7,23 @@ Found a **security vulnerability**? Do not open a public issue — follow
 
 ## Good first contributions
 
-- **A light-theme or theme-adaptive stylesheet.** The front-end CSS is currently dark-only
-  and leans on `!important` to override themes. Making it adapt — or simply shipping a light
-  variant — is the single most useful improvement available.
-- **Reducing `!important` usage** in `assets/public-style.css`.
 - **Translations.** The template is at `languages/asset-manager.pot`.
 - **Accessibility.** Keyboard support for the drag-and-drop list, and an audit of the
   gallery table markup.
+- **Testing reports** against current WordPress and PHP releases.
+- **Bulk admin actions** — deleting or toggling several assets at once.
+
+### Styling conventions
+
+`assets/public-style.css` is token-driven: every colour is a CSS custom property defined in
+three blocks at the top (light, `prefers-color-scheme: dark`, and explicit `.scheme-dark`).
+Two rules keep it that way:
+
+- **No `!important`.** The stylesheet currently has zero, and rules are scoped under
+  `.asset-manager-gallery` so they win on specificity. Raise specificity instead of reaching
+  for `!important`.
+- **No hard-coded colours** outside the token blocks. Use `var(--am-*)` so both palettes stay
+  in sync — and check contrast, since both are WCAG AA today.
 
 ## Setting up
 

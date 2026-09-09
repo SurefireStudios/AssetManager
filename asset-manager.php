@@ -3,7 +3,7 @@
  * Plugin Name: Asset Manager
  * Plugin URI: https://github.com/SurefireStudios/AssetManager
  * Description: A simple asset management plugin for displaying logos, comic book covers, and graphics with multiple download formats. Perfect for press kits and media assets.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Author: SureFire Studios
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('ASSET_MANAGER_VERSION', '1.0.1');
+define('ASSET_MANAGER_VERSION', '1.1.0');
 define('ASSET_MANAGER_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('ASSET_MANAGER_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -124,10 +124,10 @@ class AssetManager {
     
     public function display_asset_gallery($atts) {
         $atts = shortcode_atts(array(
-            'limit' => -1,
+            'limit'  => -1,
             'search' => true,
-            'style' => 'table',
-            'layout' => '' // Allow override of layout setting
+            'layout' => '', // Override the saved layout setting: full-width | boxed
+            'scheme' => ''  // Override the saved colour scheme: auto | light | dark
         ), $atts, 'asset_gallery');
         
         ob_start();

@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/github/license/SurefireStudios/AssetManager?color=blue)](LICENSE)
 [![PHP Lint](https://github.com/SurefireStudios/AssetManager/actions/workflows/php-lint.yml/badge.svg)](https://github.com/SurefireStudios/AssetManager/actions/workflows/php-lint.yml)
-[![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-0d9488)](asset-manager.php)
+[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-0d9488)](asset-manager.php)
 [![WordPress 5.0+](https://img.shields.io/badge/WordPress-5.0%2B-21759b?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP 7.0+](https://img.shields.io/badge/PHP-7.0%2B-777bb4?logo=php&logoColor=white)](https://www.php.net)
 [![Stars](https://img.shields.io/github/stars/SurefireStudios/AssetManager?style=flat)](https://github.com/SurefireStudios/AssetManager/stargazers)
@@ -39,14 +39,15 @@ Everything lives in the WordPress media library, so there is no separate uploade
 - **Drag-and-drop ordering** — reorder assets with a handle, then save
 - **Show / hide assets** — flip an asset to inactive to pull it from the public gallery without deleting it
 - **Two layouts** — full-width or boxed (~1000px, centred), set globally or per shortcode
+- **Light and dark** — ships both palettes, following the visitor's system preference by default, or pinned to one in Gallery Settings
 - **Animated GIFs preserved** — GIF thumbnails bypass WordPress resizing so the animation survives
 - **Responsive tables** — the table collapses to a stacked, labelled layout on small screens
 - **Accessibility touches** — honours `prefers-reduced-motion` and `prefers-contrast: high`, plus lazy-loaded images and a print stylesheet
 - **Guarded admin actions** — every write checks `manage_options` and verifies a nonce
 - **Translation-ready** — all interface strings use the `asset-manager` text domain, with a `.pot` template included
 
-> [!IMPORTANT]
-> **The front-end gallery is styled for dark backgrounds.** It renders white text on transparent/dark surfaces and overrides theme styles aggressively to do it. On a light-coloured theme the text will be hard or impossible to read until you override the colours in `assets/public-style.css` or your own CSS.
+> [!TIP]
+> Every colour is a CSS custom property, so you can rebrand the gallery from your theme without touching the plugin — see [Styling](#styling).
 
 ---
 
@@ -115,12 +116,14 @@ Put the shortcode on any page or post:
 | `limit` | any number | `-1` (all) | Maximum number of assets to show |
 | `search` | `true` / `false` | `true` | Show or hide the search box |
 | `layout` | `full-width` / `boxed` | *Gallery Settings* value | Override the global layout for this gallery |
+| `scheme` | `auto` / `light` / `dark` | *Gallery Settings* value | Override the global colour scheme for this gallery |
 
 ```
 [asset_gallery limit="10"]
 [asset_gallery search="false"]
 [asset_gallery layout="boxed"]
-[asset_gallery limit="6" layout="full-width" search="false"]
+[asset_gallery scheme="dark"]
+[asset_gallery limit="6" layout="full-width" scheme="light" search="false"]
 ```
 
 Only **active** assets appear, ordered by the sort order you set in the admin.
@@ -140,18 +143,42 @@ Only **active** assets appear, ordered by the sort order you set in the admin.
 
 One global setting, under **Gallery Settings** on the admin page:
 
-| Layout | Behaviour |
+**Layout**
+
+| Option | Behaviour |
 | --- | --- |
 | **Full Width** *(default)* | Gallery spans the full width of its container |
 | **Boxed** | Gallery is centred and capped at ~1000px |
 
-A `layout` attribute on the shortcode overrides this for that gallery only.
+**Colour Scheme**
+
+| Option | Behaviour |
+| --- | --- |
+| **Auto** *(default)* | Follows each visitor's system light/dark preference |
+| **Light** | Always uses the light palette |
+| **Dark** | Always uses the dark palette |
+
+Pick the one that matches your theme. If your site is always dark (or always light), choose
+that explicitly — *Auto* follows the visitor's device setting, which won't match a site that
+only has one look.
+
+The `layout` and `scheme` shortcode attributes override these per gallery.
 
 ### Styling
 
-All front-end styling lives in `assets/public-style.css`. It leans on `!important` to override
-theme rules, so target the same selectors (or load your CSS after the plugin's) when you want to
-change something — most usefully the colours, if your site isn't dark.
+Every colour in the gallery comes from a CSS custom property, so you can rebrand it from your
+theme's stylesheet without editing the plugin or fighting specificity:
+
+```css
+.asset-manager-gallery {
+    --am-link: #c2410c;      /* download buttons */
+    --am-accent: #7c3aed;    /* focus ring, mobile section headings */
+    --am-surface: #faf7f2;   /* cards and table header */
+}
+```
+
+The full token list is documented at the top of `assets/public-style.css`. The stylesheet uses
+no `!important` at all, so a more specific rule of your own will always win.
 
 ---
 
@@ -217,7 +244,7 @@ AssetManager/
 | Symptom | Try this |
 | --- | --- |
 | Gallery renders nothing | Confirm at least one asset exists and is marked **Active** |
-| Gallery text is invisible | Your theme has a light background — see the styling note above |
+| Colours don't match the site | Set **Gallery Settings → Color Scheme** to Light or Dark instead of Auto, or override the CSS tokens — see [Styling](#styling) |
 | No **Asset Manager** menu | The menu requires the `manage_options` capability (administrator) |
 | Media picker won't open | Check the browser console for a JavaScript error from another plugin |
 | Layout looks broken | Test with a default theme such as Twenty Twenty-Four to rule out a theme conflict |
@@ -228,6 +255,16 @@ For professional support or custom development, visit
 ---
 
 ## 📝 Changelog
+
+### `1.1.0`
+
+**Theme-agnostic styling**
+
+- The gallery now ships **light and dark palettes** instead of forcing dark on every site. Colours come from CSS custom properties, so a light theme renders correctly out of the box.
+- New **Color Scheme** setting (Auto / Light / Dark) in Gallery Settings, plus a `scheme` shortcode attribute. *Auto* follows the visitor's `prefers-color-scheme`.
+- Removed **all 260 `!important` declarations**. The stylesheet now wins on specificity alone, so your own CSS can override it normally.
+- The gallery declares `color-scheme`, so native controls (the search box) render correctly and browsers won't force-invert it.
+- Both palettes meet **WCAG AA** contrast on every text pair; added a visible focus ring on download buttons.
 
 ### `1.0.1`
 
@@ -255,10 +292,10 @@ For professional support or custom development, visit
 
 Issues and pull requests are welcome. The most useful contributions right now:
 
-- A light-theme or theme-adaptive stylesheet
-- Reducing the `!important` usage in the front-end CSS
 - Translations — the template is at [`languages/asset-manager.pot`](languages/asset-manager.pot)
 - Keyboard support for the drag-and-drop reordering list
+- Testing against current WordPress releases
+- Bulk actions in the admin (delete or toggle several assets at once)
 
 **[CONTRIBUTING.md](CONTRIBUTING.md)** covers local setup, the coding conventions, and how to
 run the same lint CI uses. Every push and pull request is syntax-checked on PHP 7.0, 7.4 and

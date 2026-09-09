@@ -1,18 +1,113 @@
-/* Asset Manager Public Styles - Dark Mode Optimized */
+/*
+ * Asset Manager - Public Styles
+ *
+ * Theme-agnostic: every colour comes from a custom property, so the gallery adapts to
+ * light and dark sites instead of forcing one palette on the page.
+ *
+ * Colour scheme resolution, in order of precedence:
+ *   1. .scheme-light / .scheme-dark on the gallery  - explicit, set in Gallery Settings
+ *      or per shortcode with scheme="light" / scheme="dark"
+ *   2. prefers-color-scheme                         - the default ("auto")
+ *   3. the light palette                            - fallback
+ *
+ * To restyle the gallery from your theme, override the custom properties rather than
+ * fighting individual rules:
+ *
+ *   .asset-manager-gallery {
+ *       --am-link: #c2410c;
+ *       --am-surface: #faf7f2;
+ *   }
+ */
 
-/* Gallery Container - Dark Mode Theme */
+/* ---------------------------------------------------------------- Design tokens */
+
+/* Light palette (default) */
+.asset-manager-gallery {
+    color-scheme: light;
+    --am-bg: #ffffff;
+    --am-surface: #f6f7f9;
+    --am-surface-hover: #eceff3;
+    --am-text: #1a1d21;
+    --am-text-muted: #5b6470;
+    --am-border: #d8dce2;
+    --am-border-strong: #b3bac3;
+    --am-accent: #1f6feb;
+    --am-accent-ring: rgba(31, 111, 235, 0.25);
+    --am-link: #1a7f37;
+    --am-link-contrast: #ffffff;
+    --am-shadow: rgba(16, 24, 40, 0.08);
+    --am-shadow-strong: rgba(16, 24, 40, 0.16);
+}
+
+/* Dark palette, when the visitor prefers dark and the site has not forced light */
+@media (prefers-color-scheme: dark) {
+    .asset-manager-gallery:not(.scheme-light) {
+        color-scheme: dark;
+        --am-bg: #1a1a1a;
+        --am-surface: #2a2a2a;
+        --am-surface-hover: #333333;
+        --am-text: #ffffff;
+        --am-text-muted: #aaaaaa;
+        --am-border: #444444;
+        --am-border-strong: #666666;
+        --am-accent: #4a9eff;
+        --am-accent-ring: rgba(74, 158, 255, 0.28);
+        --am-link: #66bb6a;
+        --am-link-contrast: #1a1a1a;
+        --am-shadow: rgba(0, 0, 0, 0.35);
+        --am-shadow-strong: rgba(0, 0, 0, 0.45);
+    }
+}
+
+/* Explicit dark - must follow the media query so it wins the specificity tie */
+.asset-manager-gallery.scheme-dark {
+    color-scheme: dark;
+    --am-bg: #1a1a1a;
+    --am-surface: #2a2a2a;
+    --am-surface-hover: #333333;
+    --am-text: #ffffff;
+    --am-text-muted: #aaaaaa;
+    --am-border: #444444;
+    --am-border-strong: #666666;
+    --am-accent: #4a9eff;
+    --am-accent-ring: rgba(74, 158, 255, 0.28);
+    --am-link: #66bb6a;
+    --am-link-contrast: #1a1a1a;
+    --am-shadow: rgba(0, 0, 0, 0.35);
+    --am-shadow-strong: rgba(0, 0, 0, 0.45);
+}
+
+/* ---------------------------------------------------------------- Container */
+
 .asset-manager-gallery {
     margin: 20px 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
-    background: transparent !important;
-    color: #fff !important;
-    border: none !important;
-    box-shadow: none !important;
-    outline: none !important;
+    color: var(--am-text);
+    background: transparent;
 }
 
-/* Layout Types */
+.asset-manager-gallery *,
+.asset-manager-gallery *::before,
+.asset-manager-gallery *::after {
+    box-sizing: border-box;
+}
+
+/* Neutralise decorative table styling themes commonly inject */
+.asset-manager-gallery table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    background-image: none;
+}
+
+.asset-manager-gallery th,
+.asset-manager-gallery td,
+.asset-manager-gallery tr {
+    background-image: none;
+    text-shadow: none;
+}
+
+/* Layout types */
 .asset-manager-gallery.layout-full-width {
     max-width: none;
     width: 100%;
@@ -23,90 +118,21 @@
     margin: 20px auto;
     padding: 0 20px;
     width: 100%;
-    box-sizing: border-box;
 }
 
 .asset-manager-gallery.layout-boxed .asset-search-wrapper {
     max-width: 350px;
 }
 
-/* Comprehensive white-line elimination */
-.asset-manager-gallery,
-.asset-manager-gallery * {
-    border-image: none !important;
-    background-image: none !important;
+/* Empty state */
+.asset-gallery-empty {
+    margin: 20px 0;
+    font-style: italic;
+    color: var(--am-text-muted);
 }
 
-.asset-manager-gallery *:not(.doclink):not(img) {
-    border-color: #444 !important;
-}
+/* ---------------------------------------------------------------- Search */
 
-/* Remove any theme interference */
-.asset-manager-gallery *,
-.asset-manager-gallery *::before,
-.asset-manager-gallery *::after {
-    box-sizing: border-box;
-}
-
-/* Override any theme table styles */
-.asset-manager-gallery table {
-    border-collapse: collapse !important;
-    border-spacing: 0 !important;
-}
-
-.asset-manager-gallery table,
-.asset-manager-gallery table * {
-    border-color: #444 !important;
-}
-
-/* Nuclear option - remove all white/light borders */
-.asset-manager-gallery *[style*="border"],
-.asset-manager-gallery *[style*="white"],
-.asset-manager-gallery *[style*="#fff"],
-.asset-manager-gallery *[style*="#f"] {
-    border-color: #444 !important;
-}
-
-/* Force dark borders on any remaining elements */
-.asset-manager-gallery .wp-block-table,
-.asset-manager-gallery .wp-block-table *,
-.asset-manager-gallery table,
-.asset-manager-gallery tbody,
-.asset-manager-gallery thead,
-.asset-manager-gallery tr,
-.asset-manager-gallery td,
-.asset-manager-gallery th {
-    border-color: #444 !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-}
-
-/* Search Functionality */
-
-.asset-search {
-    width: 100%;
-    max-width: 400px;
-    padding: 12px 16px;
-    font-size: 16px;
-    border: 2px solid #555;
-    border-radius: 8px;
-    background: #2a2a2a;
-    color: #fff;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.asset-search:focus {
-    outline: none;
-    border-color: #4a9eff;
-    box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.2);
-    background: #333;
-}
-
-.asset-search::placeholder {
-    color: #aaa;
-}
-
-/* Search Wrapper - Clean and Simple */
 .asset-search-wrapper {
     max-width: 400px;
     margin: 0 auto 20px auto;
@@ -115,124 +141,105 @@
     width: 100%;
 }
 
-/* Force dark mode for search - override light mode */
-.asset-search {
-    background: #2a2a2a !important;
-    color: #fff !important;
-    border-color: #555 !important;
+.asset-manager-gallery .asset-search {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 2px solid var(--am-border-strong);
+    border-radius: 8px;
+    background: var(--am-surface);
+    color: var(--am-text);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-.asset-search:focus {
-    background: #333 !important;
-    border-color: #4a9eff !important;
+.asset-manager-gallery .asset-search:focus {
+    outline: none;
+    border-color: var(--am-accent);
+    box-shadow: 0 0 0 3px var(--am-accent-ring);
+    background: var(--am-surface-hover);
 }
 
-.asset-search::placeholder {
-    color: #aaa !important;
+.asset-manager-gallery .asset-search::placeholder {
+    color: var(--am-text-muted);
+    opacity: 1;
 }
 
-/* Table Wrapper */
+/* ---------------------------------------------------------------- Table */
+
 .product-table-wrapper {
     overflow-x: auto;
     margin: 0 auto;
     max-width: 100%;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    outline: none !important;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
-/* Main Table Styles - Force Dark Mode */
-.asset-table {
+.asset-manager-gallery .asset-table {
     width: 100%;
     border-collapse: collapse;
-    background: #1a1a1a !important;
-    color: #fff !important;
+    background: var(--am-bg);
+    color: var(--am-text);
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+    box-shadow: 0 4px 20px var(--am-shadow);
     margin: 0 auto;
-    border: 2px solid #444 !important;
+    border: 2px solid var(--am-border);
     table-layout: fixed;
 }
 
-/* Remove any potential white lines/borders */
-.asset-table,
-.asset-table *,
-.asset-table::before,
-.asset-table::after {
-    border-color: #444 !important;
-    outline: none !important;
+.asset-manager-gallery .asset-table thead {
+    background: var(--am-surface);
 }
 
-/* Force all table elements to dark theme */
-.asset-table tr,
-.asset-table td,
-.asset-table th {
-    border-color: #444 !important;
-    background-color: transparent !important;
-}
-
-/* Table Header - Force Dark Mode */
-.asset-table thead {
-    background: #2a2a2a !important;
-}
-
-.asset-table th {
+.asset-manager-gallery .asset-table th {
     padding: 16px 20px;
     text-align: center;
     font-weight: 600;
     font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-bottom: 2px solid #666 !important;
-    color: #fff !important;
-    border-left: 1px solid #555 !important;
+    color: var(--am-text);
+    border-bottom: 2px solid var(--am-border-strong);
+    border-left: 1px solid var(--am-border);
 }
 
-.asset-table th:first-child {
-    border-left: none !important;
+.asset-manager-gallery .asset-table th:first-child {
+    border-left: none;
 }
 
-/* Table Body - Force Dark Mode */
-.asset-table tbody tr {
-    border-bottom: 1px solid #555 !important;
-    border-top: none !important;
-    border-left: none !important;
-    border-right: none !important;
+.asset-manager-gallery .asset-table tbody tr {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--am-border);
     transition: background-color 0.3s ease;
 }
 
-.asset-table tbody tr:hover {
-    background: #222 !important;
+.asset-manager-gallery .asset-table tbody tr:hover {
+    background: var(--am-surface-hover);
 }
 
-/* Ensure no white horizontal lines between rows */
-.asset-table tbody tr:first-child {
-    border-top: none !important;
+.asset-manager-gallery .asset-table tbody tr:last-child {
+    border-bottom: none;
 }
 
-.asset-table tbody tr:last-child {
-    border-bottom: none !important;
-}
-
-/* Add vertical borders between table cells */
-.asset-table td {
-    border-left: 1px solid #444 !important;
-}
-
-.asset-table td:first-child {
-    border-left: none !important;
-}
-
-/* Table Cells */
-.asset-table td {
+.asset-manager-gallery .asset-table td {
     padding: 20px;
     vertical-align: top;
     text-align: center;
+    background-color: transparent;
+    border: none;
+    border-left: 1px solid var(--am-border);
 }
 
-/* Image Cell */
+.asset-manager-gallery .asset-table td:first-child {
+    border-left: none;
+}
+
+/* ---------------------------------------------------------------- Image cell */
+
 .product-image-cell {
     width: 180px;
     position: relative;
@@ -257,30 +264,20 @@
     height: auto;
     object-fit: contain;
     border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 10px var(--am-shadow);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .product-image-cell img:hover {
     transform: scale(1.05);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 20px var(--am-shadow-strong);
 }
 
-/* Force dark shadow for images in all modes */
-.product-image-cell img {
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
-}
-
-.product-image-cell img:hover {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
-}
-
-/* Ensure GIF animations are preserved and properly styled */
+/* Keep GIF thumbnails crisp without resampling */
 .product-image-cell img[src$=".gif"],
 .product-image-cell img[src*=".gif?"] {
-    image-rendering: auto !important;
-    image-rendering: -webkit-optimize-contrast !important;
-    -ms-interpolation-mode: auto !important;
+    image-rendering: auto;
+    -ms-interpolation-mode: auto;
 }
 
 .no-thumbnail {
@@ -289,15 +286,16 @@
     justify-content: center;
     width: 160px;
     height: 120px;
-    background: #333 !important;
-    color: #888 !important;
+    background: var(--am-surface);
+    color: var(--am-text-muted);
     border-radius: 8px;
     font-size: 14px;
     margin: 40px auto;
-    border: 1px solid #555 !important;
+    border: 1px solid var(--am-border);
 }
 
-/* Info Cells - Equal width for all 3 download columns */
+/* ---------------------------------------------------------------- Info cells */
+
 .product-info-cell {
     text-align: left;
     width: calc((100% - 180px) / 3); /* Divide remaining space equally among 3 columns */
@@ -306,13 +304,103 @@
     vertical-align: top;
 }
 
-/* Boxed Layout Responsive Adjustments */
+.product-details-card {
+    background: var(--am-surface);
+    border: 1px solid var(--am-border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.product-details-card:hover {
+    background: var(--am-surface-hover);
+    border-color: var(--am-border-strong);
+}
+
+.product-detail-item {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--am-text-muted);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    max-width: 100%;
+    white-space: normal;
+}
+
+.product-detail-item:last-child {
+    margin-bottom: 0;
+}
+
+.product-detail-item strong {
+    color: var(--am-text);
+    font-weight: 600;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    display: block;
+}
+
+/* ---------------------------------------------------------------- Download links */
+
+.asset-manager-gallery .doclink {
+    color: var(--am-link);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 2px solid var(--am-link);
+    border-radius: 6px;
+    display: inline-block;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    background: transparent;
+    font-size: 13px;
+}
+
+.asset-manager-gallery .doclink:hover,
+.asset-manager-gallery .doclink:focus-visible {
+    background: var(--am-link);
+    color: var(--am-link-contrast);
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--am-shadow-strong);
+}
+
+.asset-manager-gallery .doclink:focus-visible {
+    outline: 2px solid var(--am-accent);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- No results */
+
+.asset-manager-gallery .no-results td {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--am-text-muted);
+    font-style: italic;
+    background: var(--am-bg);
+}
+
+/* ---------------------------------------------------------------- Boxed layout */
+
+.asset-manager-gallery.layout-boxed .asset-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
 .asset-manager-gallery.layout-boxed .product-info-cell {
-    width: calc((100% - 160px) / 3); /* Slightly smaller for boxed layout */
+    width: calc((100% - 160px) / 3);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    vertical-align: top;
+    max-width: 0; /* Forces table-layout: fixed to work properly */
+    overflow: hidden;
 }
 
 .asset-manager-gallery.layout-boxed .product-image-cell {
-    width: 160px; /* Slightly smaller images in boxed layout */
+    width: 160px;
 }
 
 .asset-manager-gallery.layout-boxed .product-image-cell img {
@@ -325,7 +413,6 @@
     height: 100px;
 }
 
-/* Text wrapping improvements for boxed layout */
 .asset-manager-gallery.layout-boxed .product-detail-item {
     word-wrap: break-word;
     overflow-wrap: break-word;
@@ -342,371 +429,260 @@
     overflow: hidden;
 }
 
-.asset-manager-gallery.layout-boxed .asset-table {
-    table-layout: fixed;
-    width: 100%;
-}
+/* ---------------------------------------------------------------- Responsive */
 
-.asset-manager-gallery.layout-boxed .product-info-cell {
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    vertical-align: top;
-    max-width: 0; /* Forces table-layout: fixed to work properly */
-    overflow: hidden;
-}
-
-/* Product Details Card - Force Dark Mode */
-.product-details-card {
-    background: #2a2a2a !important;
-    border: 1px solid #555 !important;
-    border-radius: 8px;
-    padding: 20px;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-    max-width: 100%;
-    overflow: hidden;
-    box-sizing: border-box;
-}
-
-.product-details-card:hover {
-    background: #333 !important;
-    border-color: #666 !important;
-}
-
-.product-detail-item {
-    margin: 0 0 12px 0;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #e0e0e0 !important;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    hyphens: auto;
-    max-width: 100%;
-    white-space: normal;
-}
-
-.product-detail-item:last-child {
-    margin-bottom: 0;
-}
-
-.product-detail-item strong {
-    color: #fff !important;
-    font-weight: 600;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    max-width: 100%;
-    display: block;
-}
-
-/* Download Links - Enhanced for Dark Mode */
-.doclink {
-    color: #66BB6A !important;
-    text-decoration: none;
-    font-weight: 600;
-    padding: 8px 16px;
-    border: 2px solid #66BB6A !important;
-    border-radius: 6px;
-    display: inline-block;
-    transition: all 0.3s ease;
-    background: transparent !important;
-    font-size: 13px;
-}
-
-.doclink:hover {
-    background: #66BB6A !important;
-    color: #1a1a1a !important;
-    text-decoration: none;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(102, 187, 106, 0.4) !important;
-    border-color: #66BB6A !important;
-}
-
-/* No Results Message */
-.no-results td {
-    text-align: center;
-    padding: 40px 20px;
-    color: #aaa !important;
-    font-style: italic;
-    background: #1a1a1a !important;
-}
-
-/* Responsive Design */
 @media (max-width: 1024px) {
     .product-image-cell {
         width: 140px;
         min-height: 150px;
     }
-    
+
     .product-image-cell img {
         max-width: 130px;
         max-height: 130px;
     }
-    
+
     .no-thumbnail {
         width: 130px;
         height: 90px;
     }
-    
-    /* Boxed layout adjustments for tablets */
+
     .asset-manager-gallery.layout-boxed {
         max-width: 800px;
         padding: 0 15px;
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-info-cell {
         width: calc((100% - 140px) / 3);
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-image-cell {
         width: 140px;
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-image-cell img {
         max-width: 120px;
         max-height: 120px;
     }
 }
 
+/* Below 768px the table becomes a stack of cards, one per asset */
 @media (max-width: 768px) {
-    /* Force mobile-first approach - completely override table styles */
     .asset-manager-gallery {
-        margin: 10px 0 !important;
-        padding: 0 !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
+        margin: 10px 0;
+        padding: 0;
+        width: 100%;
     }
-    
+
     .product-table-wrapper {
-        overflow-x: visible !important;
-        overflow-y: visible !important;
-        margin: 0 !important;
-        padding: 10px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
+        overflow-x: visible;
+        overflow-y: visible;
+        margin: 0;
+        padding: 10px;
+        width: 100%;
     }
-    
-    /* Completely hide table structure and create mobile cards */
-    .asset-table {
-        display: block !important;
-        width: 100% !important;
-        border: none !important;
-        background: transparent !important;
-        box-shadow: none !important;
-        table-layout: auto !important;
+
+    .asset-manager-gallery .asset-table {
+        display: block;
+        width: 100%;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        table-layout: auto;
     }
-    
-    .asset-table thead {
-        display: none !important;
+
+    .asset-manager-gallery .asset-table thead {
+        display: none;
     }
-    
-    .asset-table tbody {
-        display: block !important;
-        width: 100% !important;
+
+    .asset-manager-gallery .asset-table tbody {
+        display: block;
+        width: 100%;
     }
-    
-    .asset-table tr {
-        display: block !important;
-        width: 100% !important;
-        margin: 0 0 30px 0 !important;
-        padding: 0 !important;
-        border: 3px solid #666 !important;
-        border-radius: 15px !important;
-        background: #1a1a1a !important;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
-        overflow: visible !important;
-        box-sizing: border-box !important;
+
+    .asset-manager-gallery .asset-table tr {
+        display: block;
+        width: 100%;
+        margin: 0 0 30px 0;
+        padding: 0;
+        border: 3px solid var(--am-border-strong);
+        border-radius: 15px;
+        background: var(--am-bg);
+        box-shadow: 0 6px 20px var(--am-shadow);
+        overflow: visible;
     }
-    
-    .asset-table td {
-        display: block !important;
-        width: 100% !important;
-        border: none !important;
-        padding: 0 !important;
-        text-align: left !important;
-        vertical-align: top !important;
-        box-sizing: border-box !important;
+
+    .asset-manager-gallery .asset-table td {
+        display: block;
+        width: 100%;
+        border: none;
+        padding: 0;
+        text-align: left;
+        vertical-align: top;
     }
-    
-    /* Mobile image section */
-    .product-image-cell {
-        display: block !important;
-        width: 100% !important;
-        padding: 30px 20px !important;
-        text-align: center !important;
-        background: #2a2a2a !important;
-        border-bottom: 2px solid #666 !important;
-        border-radius: 12px 12px 0 0 !important;
-        min-height: auto !important;
-        box-sizing: border-box !important;
+
+    .asset-manager-gallery .asset-table .product-image-cell {
+        display: block;
+        width: 100%;
+        height: auto;
+        padding: 30px 20px;
+        text-align: center;
+        background: var(--am-surface);
+        border-bottom: 2px solid var(--am-border-strong);
+        border-radius: 12px 12px 0 0;
+        min-height: auto;
     }
-    
+
     .image-wrapper {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: 200px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: auto;
+        min-height: 200px;
     }
-    
+
     .product-image-cell img {
-        max-width: 250px !important;
-        max-height: 250px !important;
-        width: auto !important;
-        height: auto !important;
-        border-radius: 10px !important;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+        max-width: 250px;
+        max-height: 250px;
+        width: auto;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px var(--am-shadow);
     }
-    
+
     .no-thumbnail {
-        width: 200px !important;
-        height: 150px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        background: #333 !important;
-        color: #888 !important;
-        border-radius: 10px !important;
-        font-size: 16px !important;
-        margin: 0 auto !important;
-        border: 2px solid #555 !important;
+        width: 200px;
+        height: 150px;
+        border-radius: 10px;
+        font-size: 16px;
+        margin: 0 auto;
+        border: 2px solid var(--am-border);
     }
-    
-    /* Mobile download sections */
-    .product-info-cell {
-        display: block !important;
-        width: 100% !important;
-        padding: 25px !important;
-        border-bottom: 2px solid #444 !important;
-        box-sizing: border-box !important;
-        background: #1a1a1a !important;
+
+    .asset-manager-gallery .asset-table .product-info-cell {
+        display: block;
+        width: 100%;
+        max-width: none;
+        padding: 25px;
+        border-bottom: 2px solid var(--am-border);
+        background: var(--am-bg);
     }
-    
-    .product-info-cell:last-child {
-        border-bottom: none !important;
-        border-radius: 0 0 12px 12px !important;
+
+    .asset-manager-gallery .asset-table .product-info-cell:last-child {
+        border-bottom: none;
+        border-radius: 0 0 12px 12px;
     }
-    
-    /* Mobile section headers */
+
+    /* Section heading per download column, from the cell's data-label */
     .product-info-cell::before {
-        content: attr(data-label) !important;
-        display: block !important;
-        font-weight: 800 !important;
-        color: #4a9eff !important;
-        font-size: 20px !important;
-        text-transform: uppercase !important;
-        letter-spacing: 1px !important;
-        margin-bottom: 20px !important;
-        padding-bottom: 10px !important;
-        border-bottom: 3px solid #4a9eff !important;
-        text-align: center !important;
+        content: attr(data-label);
+        display: block;
+        font-weight: 800;
+        color: var(--am-accent);
+        font-size: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid var(--am-accent);
+        text-align: center;
     }
-    
-    /* Enhanced mobile cards */
+
     .product-details-card {
-        display: block !important;
-        width: 100% !important;
-        background: #2a2a2a !important;
-        border: 2px solid #555 !important;
-        border-radius: 12px !important;
-        padding: 25px !important;
-        margin: 0 !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
-        box-sizing: border-box !important;
+        display: block;
+        width: 100%;
+        background: var(--am-surface);
+        border: 2px solid var(--am-border);
+        border-radius: 12px;
+        padding: 25px;
+        margin: 0;
+        box-shadow: 0 4px 12px var(--am-shadow);
     }
-    
+
     .product-detail-item {
-        display: block !important;
-        width: 100% !important;
-        margin: 0 0 18px 0 !important;
-        font-size: 16px !important;
-        line-height: 1.6 !important;
-        color: #e0e0e0 !important;
-        word-wrap: break-word !important;
-        overflow-wrap: break-word !important;
-        box-sizing: border-box !important;
+        display: block;
+        width: 100%;
+        margin: 0 0 18px 0;
+        font-size: 16px;
+        line-height: 1.6;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
     }
-    
+
     .product-detail-item:last-child {
-        margin-bottom: 0 !important;
+        margin-bottom: 0;
     }
-    
-    /* Mobile download buttons */
-    .doclink {
-        display: block !important;
-        width: 100% !important;
-        max-width: none !important;
-        padding: 18px 25px !important;
-        font-size: 18px !important;
-        font-weight: 700 !important;
-        text-align: center !important;
-        margin: 20px 0 !important;
-        border: 3px solid #66BB6A !important;
-        border-radius: 12px !important;
-        background: transparent !important;
-        color: #66BB6A !important;
-        text-decoration: none !important;
-        box-sizing: border-box !important;
-        transition: all 0.3s ease !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.5px !important;
+
+    .asset-manager-gallery .doclink {
+        display: block;
+        width: 100%;
+        max-width: none;
+        padding: 18px 25px;
+        font-size: 18px;
+        font-weight: 700;
+        text-align: center;
+        margin: 20px 0;
+        border: 3px solid var(--am-link);
+        border-radius: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
-    
-    .doclink:hover,
-    .doclink:active,
-    .doclink:focus {
-        background: #66BB6A !important;
-        color: #1a1a1a !important;
-        transform: none !important;
-        text-decoration: none !important;
+
+    .asset-manager-gallery .doclink:hover,
+    .asset-manager-gallery .doclink:active,
+    .asset-manager-gallery .doclink:focus {
+        background: var(--am-link);
+        color: var(--am-link-contrast);
+        transform: none;
+        text-decoration: none;
     }
-    
-    /* Hide empty cells completely */
+
+    /* Hide download columns that have no file attached */
     .product-info-cell:empty,
     .product-info-cell:has(.product-details-card:empty) {
-        display: none !important;
+        display: none;
     }
-    
-    /* Mobile search */
-    .asset-search {
-        width: 100% !important;
-        max-width: none !important;
-        font-size: 18px !important;
-        padding: 18px 20px !important;
-        border: 3px solid #555 !important;
-        border-radius: 12px !important;
-        background: #2a2a2a !important;
-        color: #fff !important;
-        box-sizing: border-box !important;
+
+    .asset-manager-gallery .asset-search {
+        width: 100%;
+        max-width: none;
+        font-size: 18px;
+        padding: 18px 20px;
+        border-width: 3px;
+        border-radius: 12px;
     }
-    
+
     .asset-search-wrapper {
-        width: 100% !important;
-        margin: 0 0 30px 0 !important;
-        padding: 0 15px !important;
-        box-sizing: border-box !important;
+        width: 100%;
+        max-width: none;
+        margin: 0 0 30px 0;
+        padding: 0 15px;
     }
-    
-    /* Boxed layout mobile overrides */
+
     .asset-manager-gallery.layout-boxed {
-        max-width: 100% !important;
-        width: 100% !important;
-        padding: 0 10px !important;
-        margin: 10px auto !important;
-        box-sizing: border-box !important;
+        max-width: 100%;
+        width: 100%;
+        padding: 0 10px;
+        margin: 10px auto;
     }
-    
+
+    .asset-manager-gallery.layout-boxed .asset-search-wrapper {
+        max-width: none;
+    }
+
     .asset-manager-gallery.layout-boxed .product-details-card {
-        padding: 20px !important;
+        padding: 20px;
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-detail-item {
-        font-size: 15px !important;
-        line-height: 1.5 !important;
+        font-size: 15px;
+        line-height: 1.5;
     }
-    
+
     .asset-manager-gallery.layout-boxed .doclink {
-        font-size: 16px !important;
-        padding: 16px 20px !important;
+        font-size: 16px;
+        padding: 16px 20px;
     }
 }
 
@@ -716,24 +692,24 @@
         max-width: 600px;
         padding: 0 15px;
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-info-cell {
         width: calc((100% - 120px) / 3);
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-image-cell {
         width: 120px;
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-image-cell img {
         max-width: 100px;
         max-height: 100px;
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-details-card {
         padding: 16px;
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-detail-item {
         font-size: 13px;
         line-height: 1.4;
@@ -741,147 +717,159 @@
 }
 
 @media (max-width: 480px) {
-    /* Extra small mobile devices - refine the mobile layout further */
     .asset-manager-gallery {
-        margin: 5px 0 !important;
-        padding: 0 !important;
+        margin: 5px 0;
+        padding: 0;
     }
-    
+
     .product-table-wrapper {
-        padding: 5px !important;
+        padding: 5px;
     }
-    
-    .asset-table tr {
-        margin: 0 0 25px 0 !important;
-        border: 2px solid #666 !important;
+
+    .asset-manager-gallery .asset-table tr {
+        margin: 0 0 25px 0;
+        border-width: 2px;
     }
-    
-    .product-image-cell {
-        padding: 25px 15px !important;
+
+    .asset-manager-gallery .asset-table .product-image-cell {
+        padding: 25px 15px;
     }
-    
+
     .product-image-cell img {
-        max-width: 200px !important;
-        max-height: 200px !important;
+        max-width: 200px;
+        max-height: 200px;
     }
-    
+
     .no-thumbnail {
-        width: 160px !important;
-        height: 120px !important;
-        font-size: 14px !important;
+        width: 160px;
+        height: 120px;
+        font-size: 14px;
     }
-    
-    .product-info-cell {
-        padding: 20px !important;
+
+    .asset-manager-gallery .asset-table .product-info-cell {
+        padding: 20px;
     }
-    
+
     .product-info-cell::before {
-        font-size: 18px !important;
-        margin-bottom: 18px !important;
+        font-size: 18px;
+        margin-bottom: 18px;
     }
-    
+
     .product-details-card {
-        padding: 20px !important;
+        padding: 20px;
     }
-    
+
     .product-detail-item {
-        font-size: 15px !important;
-        margin-bottom: 15px !important;
+        font-size: 15px;
+        margin-bottom: 15px;
     }
-    
-    .doclink {
-        padding: 16px 20px !important;
-        font-size: 16px !important;
-        margin: 18px 0 !important;
-        border: 2px solid #66BB6A !important;
+
+    .asset-manager-gallery .doclink {
+        padding: 16px 20px;
+        font-size: 16px;
+        margin: 18px 0;
+        border-width: 2px;
     }
-    
-    /* Small screen search */
-    .asset-search {
-        font-size: 16px !important;
-        padding: 16px 18px !important;
-        border: 2px solid #555 !important;
+
+    .asset-manager-gallery .asset-search {
+        font-size: 16px;
+        padding: 16px 18px;
+        border-width: 2px;
     }
-    
+
     .asset-search-wrapper {
-        padding: 0 10px !important;
-        margin-bottom: 25px !important;
+        padding: 0 10px;
+        margin-bottom: 25px;
     }
-    
-    /* Small screen boxed layout */
+
     .asset-manager-gallery.layout-boxed {
-        padding: 0 5px !important;
-        margin: 5px auto !important;
+        padding: 0 5px;
+        margin: 5px auto;
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-details-card {
-        padding: 18px !important;
+        padding: 18px;
     }
-    
+
     .asset-manager-gallery.layout-boxed .product-detail-item {
-        font-size: 14px !important;
-        line-height: 1.4 !important;
+        font-size: 14px;
+        line-height: 1.4;
     }
-    
+
     .asset-manager-gallery.layout-boxed .doclink {
-        font-size: 15px !important;
-        padding: 14px 18px !important;
+        font-size: 15px;
+        padding: 14px 18px;
     }
 }
 
-/* High Contrast Mode Support */
+/* ---------------------------------------------------------------- Preferences */
+
 @media (prefers-contrast: high) {
-    .asset-table {
+    .asset-manager-gallery {
+        --am-border: currentColor;
+        --am-border-strong: currentColor;
+        --am-text-muted: var(--am-text);
+    }
+
+    .asset-manager-gallery .asset-table {
         border: 2px solid;
     }
-    
-    .asset-table th,
-    .asset-table td {
+
+    .asset-manager-gallery .asset-table th,
+    .asset-manager-gallery .asset-table td {
         border: 1px solid;
     }
-    
-    .doclink {
+
+    .asset-manager-gallery .doclink {
         border-width: 3px;
     }
 }
 
-/* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
     .product-image-cell img,
     .product-details-card,
-    .doclink,
-    .asset-search {
+    .asset-manager-gallery .doclink,
+    .asset-manager-gallery .asset-search,
+    .asset-manager-gallery .asset-table tbody tr {
         transition: none;
     }
-    
-    .product-image-cell img:hover {
-        transform: none;
-    }
-    
-    .doclink:hover {
+
+    .product-image-cell img:hover,
+    .asset-manager-gallery .doclink:hover {
         transform: none;
     }
 }
 
-/* Print Styles */
+/* ---------------------------------------------------------------- Print */
+
 @media print {
     .asset-search-wrapper {
         display: none;
     }
-    
-    .asset-table {
-        background: #fff !important;
-        color: #000 !important;
+
+    /* Always print on white, whatever the on-screen scheme */
+    .asset-manager-gallery {
+        --am-bg: #ffffff;
+        --am-surface: #ffffff;
+        --am-surface-hover: #ffffff;
+        --am-text: #000000;
+        --am-text-muted: #000000;
+        --am-border: #000000;
+        --am-border-strong: #000000;
+        --am-link: #000000;
+        --am-shadow: transparent;
+        --am-shadow-strong: transparent;
+    }
+
+    .asset-manager-gallery .asset-table {
         box-shadow: none;
     }
-    
-    .product-details-card {
-        background: #fff !important;
-        border: 1px solid #000 !important;
+
+    .asset-manager-gallery .product-details-card {
+        border: 1px solid var(--am-border);
     }
-    
-    .doclink {
-        color: #000 !important;
-        text-decoration: underline !important;
+
+    .asset-manager-gallery .doclink {
+        text-decoration: underline;
     }
-} 
+}

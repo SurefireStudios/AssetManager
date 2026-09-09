@@ -22,8 +22,14 @@ if (isset($_POST['action'])) {
             $layout_type = sanitize_text_field($_POST['layout_type']);
             if (in_array($layout_type, ['full-width', 'boxed'])) {
                 update_option('asset_manager_layout_type', $layout_type);
-                echo '<div class="notice notice-success"><p>' . esc_html__('Settings saved successfully!', 'asset-manager') . '</p></div>';
             }
+
+            $color_scheme = isset($_POST['color_scheme']) ? sanitize_text_field($_POST['color_scheme']) : '';
+            if (in_array($color_scheme, ['auto', 'light', 'dark'])) {
+                update_option('asset_manager_color_scheme', $color_scheme);
+            }
+
+            echo '<div class="notice notice-success"><p>' . esc_html__('Settings saved successfully!', 'asset-manager') . '</p></div>';
             break;
         case 'add_asset':
         case 'edit_asset':
@@ -216,6 +222,8 @@ $assets = $wpdb->get_results("SELECT * FROM $table_name ORDER BY sort_order ASC,
             <li><code>[asset_gallery search="false"]</code> - <?php esc_html_e('Hide search functionality', 'asset-manager'); ?></li>
             <li><code>[asset_gallery layout="boxed"]</code> - <?php esc_html_e('Force boxed layout for this gallery', 'asset-manager'); ?></li>
             <li><code>[asset_gallery layout="full-width"]</code> - <?php esc_html_e('Force full-width layout for this gallery', 'asset-manager'); ?></li>
+            <li><code>[asset_gallery scheme="light"]</code> - <?php esc_html_e('Force the light palette for this gallery', 'asset-manager'); ?></li>
+            <li><code>[asset_gallery scheme="dark"]</code> - <?php esc_html_e('Force the dark palette for this gallery', 'asset-manager'); ?></li>
         </ul>
         <p><strong><?php esc_html_e('Instructions:', 'asset-manager'); ?></strong></p>
         <ol>
@@ -254,6 +262,30 @@ $assets = $wpdb->get_results("SELECT * FROM $table_name ORDER BY sort_order ASC,
                         </fieldset>
                         <p class="description">
                             <?php esc_html_e('Choose how the asset gallery should be displayed on your website. The boxed layout provides a more focused, readable experience and is fully responsive - it will adapt to smaller screens with proper text wrapping.', 'asset-manager'); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e('Color Scheme', 'asset-manager'); ?></th>
+                    <td>
+                        <?php $current_scheme = get_option('asset_manager_color_scheme', 'auto'); ?>
+                        <fieldset>
+                            <legend class="screen-reader-text"><?php esc_html_e('Choose Color Scheme', 'asset-manager'); ?></legend>
+                            <label>
+                                <input type="radio" name="color_scheme" value="auto" <?php checked($current_scheme, 'auto'); ?>>
+                                <strong><?php esc_html_e('Auto', 'asset-manager'); ?></strong> - <?php esc_html_e("Follow each visitor's system light or dark preference", 'asset-manager'); ?>
+                            </label><br><br>
+                            <label>
+                                <input type="radio" name="color_scheme" value="light" <?php checked($current_scheme, 'light'); ?>>
+                                <strong><?php esc_html_e('Light', 'asset-manager'); ?></strong> - <?php esc_html_e('Always use the light palette', 'asset-manager'); ?>
+                            </label><br><br>
+                            <label>
+                                <input type="radio" name="color_scheme" value="dark" <?php checked($current_scheme, 'dark'); ?>>
+                                <strong><?php esc_html_e('Dark', 'asset-manager'); ?></strong> - <?php esc_html_e('Always use the dark palette', 'asset-manager'); ?>
+                            </label>
+                        </fieldset>
+                        <p class="description">
+                            <?php esc_html_e('Pick the option that matches your theme. If your site is always dark or always light, choose that explicitly - "Auto" follows the visitor\'s device setting, which will not match a site that only has one look.', 'asset-manager'); ?>
                         </p>
                     </td>
                 </tr>

@@ -29,12 +29,23 @@ if (empty($assets)) {
 $gallery_id = 'asset-gallery-' . uniqid();
 
 // Get layout setting - shortcode parameter overrides global setting
-$layout_type = !empty($atts['layout']) && in_array($atts['layout'], ['full-width', 'boxed']) 
-    ? $atts['layout'] 
+$layout_type = !empty($atts['layout']) && in_array($atts['layout'], ['full-width', 'boxed'])
+    ? $atts['layout']
     : get_option('asset_manager_layout_type', 'full-width');
+
+// Get colour scheme - shortcode parameter overrides global setting.
+// 'auto' adds no class, leaving the stylesheet to follow prefers-color-scheme.
+$color_scheme = !empty($atts['scheme']) && in_array($atts['scheme'], ['auto', 'light', 'dark'])
+    ? $atts['scheme']
+    : get_option('asset_manager_color_scheme', 'auto');
+
+$gallery_classes = 'asset-manager-gallery layout-' . $layout_type;
+if ($color_scheme === 'light' || $color_scheme === 'dark') {
+    $gallery_classes .= ' scheme-' . $color_scheme;
+}
 ?>
 
-<div id="<?php echo $gallery_id; ?>" class="asset-manager-gallery layout-<?php echo esc_attr($layout_type); ?>">
+<div id="<?php echo $gallery_id; ?>" class="<?php echo esc_attr($gallery_classes); ?>">
     <?php if ($atts['search'] === true || $atts['search'] === 'true'): ?>
         <div class="asset-search-wrapper">
             <input type="text" id="<?php echo $gallery_id; ?>-search" class="asset-search" placeholder="<?php esc_attr_e('Search assets...', 'asset-manager'); ?>">
